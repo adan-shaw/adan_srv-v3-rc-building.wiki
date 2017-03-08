@@ -1,6 +1,7 @@
 Welcome to the adan_srv-v3-rc-building wiki!
 we now using chinese to describe the next version of adan_srv -> adan_srv-v3-rc,
 if you have any questions you can also contact us by e-mail: adan_shaw@qq.com
+
 服务器设计概念：
 1.回调线程 + 守护线程 --> 用意差不多, 都是延时执行和定时执行任务的区别
 
