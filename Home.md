@@ -4,7 +4,8 @@ we now using chinese to describe the next version of adan_srv -> adan_srv-v3-rc
 
 if you have any questions you can also contact us by e-mail: adan_shaw@qq.com
 
-服务器设计概念：
+***服务器设计概念：
+
 1.回调线程 + 守护线程 --> 用意差不多, 都是延时执行和定时执行任务的区别
 
 2.传输加密 + 异步比对 + 首包验证 -->  都是安全,实时的设计-->传输加密防止截获, 异步比对也是防止截获和僵尸用户,首包验证防止冲击
