@@ -1,5 +1,7 @@
 Welcome to the adan_srv-v3-rc-building wiki!
-we now using chinese to describe the next version of adan_srv -> adan_srv-v3-rc,
+
+we now using chinese to describe the next version of adan_srv -> adan_srv-v3-rc
+
 if you have any questions you can also contact us by e-mail: adan_shaw@qq.com
 
 服务器设计概念：
