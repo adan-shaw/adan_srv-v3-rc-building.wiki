@@ -4,7 +4,7 @@ we now using chinese to describe the next version of adan_srv -> adan_srv-v3-rc
 
 if you have any questions you can also contact us by e-mail: adan_shaw@qq.com
 
-***服务器设计概念：
+***服务器设计概念(作者比较唠叨, 有些概念还不是很清晰肯定)：
 
 1.回调线程 + 守护线程 --> 用意差不多, 都是延时执行和定时执行任务的区别, 应该区分两种以上的回调: 内存型回调和磁盘型回调
 回调都有延时的可能, 即使是内存回调也可能要等很久-> 如果想马上拿到结果, 有些时候, 一定限度的阻塞等待或许也比回调要简单快捷
