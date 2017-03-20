@@ -3,6 +3,9 @@ skynet 使用的经验:
 1.skynet 里面是一个client 一个agent;
 加上lua require 的性质, 其实就是直接装载file 数据, 以内存块的方式直接加入内存中, 且固定返回一个table 指针的性质,
 同一个lua 虚拟机下, 装载同一个file, 装载N 次, 内存地址还是不会变...会自动重用的, 
+1、require会搜索目录加载文件
+2、require会判断是否文件已经加载避免重复加载同一文件
+ps: 但是搜索和判断是否已经加载, 也需要消耗一点CPU 时间吧...
 
 但是应用到skynet 里面, 你直接打印每个agent require skynet 的内存指针地址, 它却不是同一个文件!! 
 因为很简单, 每一个agent 都是一个新的lua 虚拟机,这么想的话, 
