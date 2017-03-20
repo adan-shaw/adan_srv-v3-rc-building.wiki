@@ -35,3 +35,13 @@ local t3 = require "test_file"
 print(t1)--直接打印出table 的内存指针-->即内存地址
 print(t2)
 print(t3)--查看table 指针地址是否相同, 验证同一lua 虚拟机里面装载同一个file 的内存地址是否正确
+
+2.杂项
+*1*.skynet.sleep(1) = 0.01ms ,skynet 的消息队列的实现并非普通进程间的消息; 
+
+*2*.而是通过线程间临界区访问同一块内存伪造的消息机制, 其实只是方便OOP 程序员开发而设计的.
+
+*3*.proto.lua 里面备注用# 号, 由于协议装载的方式问题, 关于proto.lua 的消息序号, 消息名, 消息类型等信息,
+client 和server 双方都应该保持一直...
+
+*4*.skynet.error() 打印命令, 前缀只是附加时间信息, 还是比一般的print() 要好
