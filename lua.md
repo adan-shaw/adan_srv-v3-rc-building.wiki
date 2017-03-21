@@ -33,6 +33,8 @@ ps: 两点链接字符串, 被重载的两点还是挺好用的
 
 lua 程序还是需要面向对象的存在的, 构建一个全局变量池, 然后抛指针实现减少内存开销, 并使设计思路更加清晰...
 
+lua 面向对象支持local only_one = s_val.function_point_one  这样的单指针继承, 当然也支持整个table 继承
+
 4.lua 数据库连接需要借助一些开源项目, 详情你可以去社区里面看看...
 http://www.runoob.com/lua/lua-database-access.html
 
