@@ -49,3 +49,31 @@ print(t3)--查看table 指针地址是否相同, 验证同一lua 虚拟机里面
 client 和server 双方都应该保持一直...
 
 --4.skynet.error() 打印命令, 前缀只是附加时间信息, 还是比一般的print() 要好
+
+--5.skynet.newservice(name,...) 实质是启动一个snlua 虚拟机去跑lua服务的逻辑, 当然agent 也是通过skynet.newservice()启动的,
+但是像simpledb.lua 这样的skynet.newservice(), 服务器内部其实只有一个lua 虚拟机, 然后所有agent 共享这个simpledb,
+通过skynet.call() 发送伪进程间消息进行通信...
+
+skynet.newservice() 服务snlua启动后执行的第一个lua文件里面的主逻辑必定是skynet.start(start_func)，由此开始运行lua服务的逻辑
+start_func() 是当前lua 服务的初始化函数,也是当前服务的第一个协程的函数...
+之后在收到非response 消息时, dispatch_message 会创建更多的协程来做逻辑...
+而调用skynet.start(start_func) 的主线程会调度上述这些协程(yield),,,
+但是一般情况下, 服务snlua 虚拟机还是不会创建协程来跑消息的...
+
+--6.dispatch_message每处理完mq中的一个消息都要遍历并执行消息处理过程中fork而没运行的新协程(遍历fork_queue并coroutine.resume())
+对于收到的每个非response(prototype!=skynet.PTYPE_RESPONSE)消息启动一个新协程X，
+用该协程来运行协议类型对应的dispatch函数来处理消息
+
+对于收到的每个response消息，根据session从session_id_coroutine取出协程并恢复执行...
+协程X运行业务逻辑时可能会“对其他服务做请求并等待结果”或者“睡眠几秒”,
+这时协程X用yield抛出“CALL”/“SLEEP”等返回值并挂起, 主线程根据yield抛出的值对协程做不同处理
+
+--7.lua 虚拟机协程--lua 虚拟机都是单线程序, 言外之意就是lua 永远只有一条线程...真是的多线程必须创建多个lua 虚拟机,
+而且只能是进程间通讯(PS: 但是skynet 内部实现了一些快捷的手段, 当然lua 虚拟机也被改造成snlua 虚拟机, 
+估计就是提高了消息传递的效率...提高多进程通信的能力, 但是又保留了消息机制的便捷性, 方便业务开发)
+
+回到主题上, 协程其实只是一个伪线程, 就一内存块, lua 虚拟机内部实现了全局调控模块, 在单线程内虚拟出了多线程(这种技术
+的实现在单核CPU 时代经常用到的, 以前没有多核CPU 的时候, 多线程都是通过类似的手段虚拟出来的, 但是并不代表这是Inter
+的超线程技术, 虽然同为一个线程虚拟出多个线程的技术, 但是Inter 那是物理层虚拟出伪线程, 而lua 虚拟机的伪线程是建立在
+系统之上的, 并不是机械上面伪造出来的多线程, 机械物理层伪造出来的多线程, 能欺骗系统, lua 虚拟机的伪线程在系统里面pid 
+还是一样的, 只是业务开发者觉得它是多线程了而已)
