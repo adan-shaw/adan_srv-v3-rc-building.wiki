@@ -52,7 +52,8 @@ client 和server 双方都应该保持一直...
 
 --5.skynet.newservice(name,...) 实质是启动一个snlua 虚拟机去跑lua服务的逻辑, 当然agent 也是通过skynet.newservice()启动的,
 但是像simpledb.lua 这样的skynet.newservice(), 服务器内部其实只有一个lua 虚拟机, 然后所有agent 共享这个simpledb,
-通过skynet.call() 发送伪进程间消息进行通信...
+通过skynet.call() 发送伪进程间消息进行通信...当然你必须先skynet.register "SIMPLEDB" 注册消息, 
+才能调用skunet.call() 给这个服务发送消息
 
 skynet.newservice() 服务snlua启动后执行的第一个lua文件里面的主逻辑必定是skynet.start(start_func)，由此开始运行lua服务的逻辑
 start_func() 是当前lua 服务的初始化函数,也是当前服务的第一个协程的函数...
@@ -91,4 +92,6 @@ LAUNCH snlua <service_name>...
 触发消息时间中断, 消息任务函数结束后才返回, 这样方式相信操作系统层面本身就有, 不需要特别设计, 
 但是skynet 说过它的消息机制不是直接引用操作系统进程间消息通讯机制的..
 
-**2.那么就会有消息集中式
+**2.不过我实在不了解skynet 详细的多服务snlua 机之间是如何实现消息通信的...有时间或许去了解一下进程消息通讯也不错,
+虽然速度和消耗会比临界区慢, 但是胜在异步...不过实际应用中, 由于内存速度快的原因, 一般情况下临界区使用率要高,
+除非这个任务耗时很长, 这样占用锁比较长的话, 实在只能用进程消息了...
