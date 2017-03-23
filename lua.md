@@ -71,3 +71,23 @@ Lua内存是自动收集的, 这点跟Java类似, 不被任何对象或全局变
 类似这样造成的内存泄露, 跟任何其他语言的内存泄露一样，容易产生，却难以察觉, 给开发的应用带来潜在的很大隐患.
 
 但是只要变量是全局变量就不会被回收, 直至lua 虚拟机被毁灭才会回收全局变量
+
+这样就会有问题:
+1.agent pool max 不应该大于物理机器的内存的一半, 大于一般就应该手动执行Lua 虚拟机重用, 让它自己销毁不用的内存.
+collectgarbage("collect") 这个命令是销毁废弃内存, 它的语意是: 如果10个相同的agent 里面, 有3个是活的, 7个已经被闲置,
+那么调用一次collectgarbage("collect") 就会清除掉那7 个agent, 即使它们是相同数据类型...
+这样其实不需要自建重用池, 只需要在agent 数量超出一定值的时候, 不停的调用collectgarbage("collect"),
+这时候视作服务器内存满载, 只要一有空缺马上回收...所以不停调用collectgarbage("collect") 是正确的选择,
+当然你还需要用到collectgarbage("count") 检查当前lua 虚拟机的内存重用区大小, 自个设定max 值检测...
+如果你想关掉lua 虚拟机重用机制, 可以调用collectgarbage("stop"), 调用collectgarbage("stop") 关闭自动重用之后,
+lua 虚拟机只接受collectgarbage("collect") 显示回收内存, 但是一般情况下, lua 虚拟机接受双向操作,
+那就是lua 虚拟机既会自动回收, 也接收collectgarbage("collect") 手动回收...
+回头看skynet watchdog ,一个watchdog lua 虚拟机下面有n 个agent, 这种lua 虚拟机管理lua 虚拟机的抉择,
+有点难搞, 因为每个agent 内部也都是一个lua 虚拟机, 所以当agent 退出的时候, 必须调用一次collectgarbage("collect")
+手动回收该退出agent 的所有内存--你要保证agent 里面所有变量都已经废弃了, 回收才有意义...
+agent 里面最好不要有任何的全局变量, 如果你执意要自建内存重用池, 
+必须限定内存重用池agent 的数量 = lua 虚拟机大小248kb * count = 40% RAM 左右,
+因为考虑到agent lua 虚拟机里面还有自动重用机制, 考虑到服务器还有DB, 还有其它的东西, 所以40% 是最大值了...
+
+2.建议: 不建重用池, 修改lua 虚拟机内存重用间歇率, 并提供max 值if 检测, 大于max 值, 每一次都检查回收,
+少于max 值自动回收
