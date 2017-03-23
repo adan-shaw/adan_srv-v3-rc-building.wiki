@@ -95,9 +95,12 @@ agent 里面最好不要有任何的全局变量, 如果你执意要自建内存
 3.定次数回收一次内存是一个好手法: 服务50次就显示回收一次内存, 这样理论上server 上面只会有活动agent + 50 个备用的空闲agent,
 并不需要自建重用池, 然后当然还需要保证每个agent 退出的时候, 都要在agent lua 虚拟机内部显式调用一次collectgarbage("collect"),
 强行回收所有的agent lua 虚拟机内存, 再将其加入重用池...
-
+PS: lua 虚拟机只是简单的agent.disconnect(业务数据清除) + gate.kick(关闭socket)--并没有clean agent lua 虚拟机的内存...
+言外之意agent lua 虚拟机会带着内存被重用, watchdog 也会不断积累小变量, 但是应该都不多...
 + 干预重用(自建重用池) 
 + 50次定期回收 
 + 关掉watchdog 自动重用机制(防止冲突, 反正只会是50次互交后就会被周期回收, 只是watchdog 里面的一些小变量)
+  还是不应该关掉watchdog 自动重用机制的, 毕竟显式重用和自动重用切合度不错...
 + 每个agent lua 虚拟机退出都强制回收(关闭所有资源再collectgarbage("collect"))
 + lua 虚拟机重用api:  http://www.runoob.com/lua/lua-garbage-collection.html
+ 
