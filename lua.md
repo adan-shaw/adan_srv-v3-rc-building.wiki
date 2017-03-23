@@ -100,3 +100,4 @@ agent 里面最好不要有任何的全局变量, 如果你执意要自建内存
 + 50次定期回收 
 + 关掉watchdog 自动重用机制(防止冲突, 反正只会是50次互交后就会被周期回收, 只是watchdog 里面的一些小变量)
 + 每个agent lua 虚拟机退出都强制回收(关闭所有资源再collectgarbage("collect"))
+lua 虚拟机重用api:  http://www.runoob.com/lua/lua-garbage-collection.html
