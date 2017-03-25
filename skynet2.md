@@ -1,10 +1,13 @@
 skynet 目录下:
+
 3rd/jemalloc -->内存管理器,jemalloc 是bsd 系统下的内存管理器,
 				可能云风觉得这个内存管理器性能很好所以...
 				但是skynet 是在ubuntu 系统环境下开发出来的, 你要明白...
 				它对debian 的支持也很好
+
 3rd/lua 	 -->skynet 里面的lua vm c 源代码, 这个lua vm 是被剪裁过的,
 				skynet 已经帮我们剪裁到248kb 左右, 还是lua 5.3呢
+
 3rd/lua-md5  -->
 
 cservice	 -->lua file 目录service 所需的c so库--注意lua 所有api 都是靠
