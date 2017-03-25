@@ -16,6 +16,7 @@ cservice	 -->lua file 目录service 所需的c so库--注意lua 所有api 都是
 example		 -->skynet 自带的一些lua 编程使用例子, 还带有一个proto.lua 模版
 				虽然你还可以重新自定义通讯协议, 但是建议在proto.lua 的基础上再修改
 				还有各种配置文件例子, client 例子等等
+				同时example/config 同样表明了全局package.path 和package.cpath
 
 log			 -->日志文件输出地, 方便我们存放日志文件, 但是你必须自建文件,
 				并在example/config 里面配置好日志路径
