@@ -30,3 +30,5 @@ http://blog.codingnow.com/2017/03/skynet_cluster.html#more
 
 collectgarbage
 
+7.skynet 里面支持skynet.uniqueservice("protoloader") 创建唯一服务
+
