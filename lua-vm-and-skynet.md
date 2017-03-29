@@ -44,3 +44,9 @@ skynet.uniqueservice("protoloader")  唯一服务貌似没有什么特点， 也
 实验: local aa=100;print(collectgarbage("count"));collectgarbage();print(collectgarbage("count"));
 实际可以看到lua vm 使用的内存下跌了...表明collectgarbage() = collectgarbage(collect)...还有collectgarbage 调用基本是不消耗lua vm 内存的, 只消耗一点点...很少
 
+11.lua vm 也有重用功能, 不过要将废弃变量显式的 value = nil 才会加速重用, 否则, 就算你强硬调用collectgarbage() 回收一下垃圾, 你也捞不到多少垃圾...
+
+测试:
+local aa={1,1,1,1,1,1};print(collectgarbage("count"));aa=nil;local bb = {1,1,1,1,1,1};print(collectgarbage("count")); 
+对比:
+local aa={1,1,1,1,1,1};print(collectgarbage("count"));local bb = {1,1,1,1,1,1};print(collectgarbage("count")); 
