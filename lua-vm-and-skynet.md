@@ -38,4 +38,4 @@ skynet.uniqueservice("protoloader")  唯一服务貌似没有什么特点， 也
 全局装载协议的唯一lua vm, 如果你不需要skynet 默认的通讯协议, 你可以不装载这个协议, 自定义一个新的...唯一服务建议不要怎样用, 其实唯一服务貌似并没有什么特别的权限...
 
 
-强大的skynet 重设计, 增加宕机通知, 服务的安全性检测, 自检...例子http://blog.csdn.net/yangxuan0261/article/details/52079150
+9.强大的skynet 重设计, 增加宕机通知, 服务的安全性检测, 自检...例子http://blog.csdn.net/yangxuan0261/article/details/52079150
