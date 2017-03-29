@@ -18,7 +18,7 @@ DNS ip/port 不一样是 营运状态的ip/port, 只要ip 能ping 到说明网�
 6.关于skynet 能否使用原生的coroutine 库?? 不能, 但是skynet.fork 本身就是coroutine 库, 被skynet 修改过的coroutine 库, 调用原生的coroutine 库会令当前skynet 中的lua vm 崩溃, 所有coroutine 库的实现skynet 都已经集成了对应的版本, 你可以拿来就用, 但是你要记住skynet 的lua vm 是一个被改造过的lua vm, 跟原生的lua vm 有一定差别...
 skynet 本质上只是一个消息分发器, 以服务为单位, 给每个服务一个独立的id, 可以从任意服务向另一个服务发送消息...
 
-这样就是skynet 里面根本就没有自有调度的真实线程， 只有伪造线程-协程, 而且lua vm 本身就已经被伪造取代了, 协程已经被伪造取代了两次
+这样就是skynet 里面根本就没有自有调度的真实线程， 只有伪造线程-协程, 而且lua vm 本身就已经被伪造取代了, 协程已经被伪造取代了两次...但是skynet 里面是允许使用collectgarbage 的, 你可以显示调用collectgarbage 清除一些缓存...
 
 http://blog.codingnow.com/2015/12/skynet_coroutine.html -- 你可以参考一下这篇文章
 
@@ -28,4 +28,5 @@ http://blog.codingnow.com/2015/12/skynet_coroutine.html -- 你可以参考一下
 
 http://blog.codingnow.com/2017/03/skynet_cluster.html#more
 
+collectgarbage
 
