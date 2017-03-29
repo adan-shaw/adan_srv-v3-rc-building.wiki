@@ -39,3 +39,8 @@ skynet.uniqueservice("protoloader")  唯一服务貌似没有什么特点， 也
 
 
 9.强大的skynet 重设计, 增加宕机通知, 服务的安全性检测, 自检...例子http://blog.csdn.net/yangxuan0261/article/details/52079150
+
+10.lua vm collectgarbage() 这样的无参数collectgarbage() 操作, 实际是默认执行collect...
+实验: local aa=100;print(collectgarbage("count"));collectgarbage();print(collectgarbage("count"));
+实际可以看到lua vm 使用的内存下跌了...表明collectgarbage() = collectgarbage(collect)...还有collectgarbage 调用基本是不消耗lua vm 内存的, 只消耗一点点...很少
+
