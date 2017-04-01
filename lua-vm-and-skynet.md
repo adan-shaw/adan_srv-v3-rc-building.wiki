@@ -56,3 +56,5 @@ skynet.uniqueservice("protoloader")  唯一服务貌似没有什么特点， 也
 local aa={1,1,1,1,1,1};print(collectgarbage("count"));aa=nil;local bb = {1,1,1,1,1,1};print(collectgarbage("count")); 
 对比:
 local aa={1,1,1,1,1,1};print(collectgarbage("count"));local bb = {1,1,1,1,1,1};print(collectgarbage("count")); 
+
+12.skynet.call--带参数传递的调用函数方式...skynet.send--不带参数直接调用函数指针..都是跨lua vm 操作的...
