@@ -1,3 +1,28 @@
+
+skynet 裸跑性能测试:
+测试平台: h61 + 8G + g860
+1.网关接受客户端测试: >3W/s 以上, 由于一台8G 的电脑只能装载3W lua vm (248KB) 左右, 而且需要两个skynet 来测试,
+一个不停装载lua vm 做client, 一个不停装载luavm-srv 接待client, 实质3W/2=1.5W 左右的测试速度, 但是可以看得出,
+即使是用lua 脚本写的网关, 性能瓶颈也不在这里...
+
+2.luavm 装载速度: 在1333MHZ 的H61 内存中表现极烂, 2500/s 左右, 估计现式最快的内存也就只有4K/S 的装载速度,
+当然是只装载, 不销毁的情况下, 如果加入lua vm 重用, 对网关的速度有一定影响, 但是重点问题应该是DDOS 攻击者或者CC 攻击者,
+他们如果夹持这lua vm 就会导致重用池爆棚, 没有lua vm 可用, 然后直接拖跨服务器...重用池一定要有上线才行!!
+
+3.lua vm 之间的消息传递:
++ 1.skynet.call()
++ 2.skynet.send()
+
+  两种lua vm 间消息传递的方式, 性能差别不大, skynet.send()稍微要高效一点...消耗其实差不多等于一个内存copy 多一点...
+  具体也要看: 传递的消息大小+每条消息的基准消耗...速度大约也在>3/s 以上(短消息的情况下)
+
+4.lua vm 在skynet 中销毁的速度很快, 跟lua vm 之间的消息传递的速度有得一拼...
+
+5.socket.send() 的速度: 跟普通c socket->send 的速度相差不大, 性能随发送数据的缓冲区大小而变化...
+  在skynet 里面有两个主要的库: skynet 和 socket 库...
+  skynet 的本质是一个lua vm 进程消息分发机, socket 库是skynet 对lua vm socket 的重封装改造...适应skynet 服务器
+
+
 skynet 目录下:
 
 3rd/jemalloc -->内存管理器,jemalloc 是bsd 系统下的内存管理器,
