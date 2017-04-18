@@ -33,3 +33,9 @@ lua和c通信时有这样的约定: 所有的lua中的值由lua来管理, c++中
 原文出处--http://blog.csdn.net/linuxheik/article/details/53170114
 
 这样就更加证实了lua vm 其实有一个数据栈是不对外开放的, 另自带一个与C 通讯的通信栈
+
+lua vm 重用机制补刀:
+
+1. lua中, number, boolean, nil, light userdata四种类型的值是直接存在栈上元素里的, 和垃圾回收无关.
+
+2. lua中, string, table, closure, userdata, thread存在栈上元素里的只是指针, 他们都会在生命周期结束后被垃圾回收.
