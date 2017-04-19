@@ -37,6 +37,13 @@ lua和c通信时有这样的约定: 所有的lua中的值由lua来管理, c++中
 
 这样就更加证实了lua vm 其实有一个数据栈是不对外开放的, 另自带一个与C 通讯的通信栈
 
+lua vm 增加模块化API 的三种方法:
+  +1.改写lua.c 重新编译, 直接在二进制执行程序中切入硬性的api 接口
+  +2.改写lua51.lib, 向其导入api, 属于静态库插入api, 因为lua51.lib 是每个lua vm 被启动的时候默认加载的静态库
+  +3.创建一个so 库, 然后动态链入--使用命令require 导入lua file
+
+
+
 lua vm 重用机制补刀:
 
 1. lua中, number, boolean, nil, light userdata四种类型的值是直接存在栈上元素里的, 和垃圾回收无关.
