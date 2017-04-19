@@ -98,4 +98,5 @@ LAUNCH snlua <service_name>...
 
 --10.将数据报模块直接嵌入agent.lua, 将房间管理嵌入simpledb, 将online_table 独立出一个全局变量file 中, 
 然后每个agent 和simple 共享这个file 的指针-->不要用重包含, 请直接飞指针...这样就可以在agent.lua 和simpledb.lua
-中共享online_table, 然后
+中共享online_table, 然后每个agent 均衡分配任务, 房间任务统一有simpledb 管理, 虽然同样是繁忙但是合理...这样就可以
+充分利用skynet 架构均衡分配时间片的优点了...
