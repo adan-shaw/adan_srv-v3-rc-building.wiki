@@ -33,4 +33,15 @@ lua web open project http://openresty.org/en/
 + 定期显式回收 
 + 使用完的table 变量置nil 加速回收
 + lua 虚拟机重用api:  http://www.runoob.com/lua/lua-garbage-collection.html
- 
+
+5.lua vm 的一些其它设计： 
+*1. 全用ANSI C 编写, 移植性能强, 能跑C 程序的机器都能跑Lua, 8位机也行...
+*2. 寄存器式虚拟机, 意思就是栈操作虚拟机(先进后出的标准栈)...一般虚拟机采取堆式虚拟机
+*3. 为了降低业务的复杂度, 仍然采取单进程的脚本模式, 同时构造一个伪造线程-协程来跑并发, 但是协程之间不会发生锁问题, 不会冲突
+*4. 选定double 作为唯一的number 数的类型, 选定table 作为唯一数据容器, 实质为hash
+*5. 垃圾回收机制只操作块内存, 对于number 这样的非块内存数据是不回收的, 字符串都是块内存
+*6. 尽量保证lua vm 沙盒的安全稳定性, 剔除不稳定的操作如fd 操作, 将其踢入lib 中, 启动lua vm 时再装载, 
+    lua vm 理论上是只得信赖的, 核心代码是相对安全的, lib 异常并不会影响核心代码的运行...
+*7. table 肯定是一个哈希, 无论是字符模式还是Number 模式...当table 值全为number 的字符模式时, 可以对其值排序...
+    当table 值全为char 时, 其存在形式是一个指针, 对其排序没有意义, 所以禁止对字符table 进行排序...
+    字符table 索引只能遍历, 另外key 本身肯定是number
