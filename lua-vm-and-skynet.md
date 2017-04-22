@@ -1,5 +1,6 @@
 --**
-首先声明: skynet 里面没有独立的真实线程, 这样也会干扰skynet 最大限度使用cpu 的能力, skynet.call 要消耗内存copy, 
+首先声明: skynet 里面没有独立的真实线程, 这样也会干扰skynet 最大限度使用cpu 的能力, skynet.call 要消耗一个内存copy, 
+而且skynet.call 是阻塞的, skynet.send 是异步的要比skynet.call 高效,
 让agent lua vm 和各个lua vm 之间任务平摊, 并且减少skynet.call 的使用, 才是skynet 高效之路, 不需要读源码...
 --**
 
