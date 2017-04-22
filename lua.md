@@ -45,3 +45,7 @@ lua web open project http://openresty.org/en/
 *7. table 肯定是一个哈希, 无论是字符模式还是Number 模式...当table 值全为number 的字符模式时, 可以对其值排序...
     当table 值全为char 时, 其存在形式是一个指针, 对其排序没有意义, 所以禁止对字符table 进行排序...
     字符table 索引只能遍历, 另外key 本身肯定是number
+*8. lua vm 的随机数是写死的, 同一个种子的随机数是固定的, 但是以时间种子做随机数, 格式也是比较僵硬, 
+    可以考虑这样math.random(os.time())%123 这样求余可以最大限度利用其变异性...这个基准消耗跑不掉的
+    你甚至可以取随机数的个位再插入10 种扰乱方式
+
