@@ -3,10 +3,12 @@ lua 语言简述:
 http://www.runoob.com/lua/lua-database-access.html
 
 2.lua 全局变量的实质: 
+
 1.全局变量的原形: 其实本质上也是一个table, 它把我们创建的全局变量都保存到一个table里了...
 这个table 默认的名字是: _G, 你可以通过setfenv(1, new_table_name) 更改全局变量table;
 
 setfenv 参数解析:
+
 1).第一个参数, 可以是即将要改变环境的函数, 也可以是一个数字. 数字1代表当前函数, 数字2代表调用当前函数的函数,后面以此类推...
 
 2).第二个参数, 新的全局环境table...
