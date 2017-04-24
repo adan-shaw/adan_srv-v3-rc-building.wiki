@@ -20,6 +20,7 @@ tar -xf nginx-1.12.0.tar
 
 7.stop nginx: 查看到master process pid 之后, kill 主线程pid 其它工作线程都会自动退出
 
+8.ps -ef | grep nginx
 
 依赖库:
 apt-get install build-essential
