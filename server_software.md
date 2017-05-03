@@ -14,3 +14,6 @@ tomcat-8080...
 服务器常用的软件配置...其实很多时候都是用默认配置的, 只是在安全性权限上做修改, 具体以后理出一个快捷的访问方式, 然后就直接upload 配置到github 上面吧
 
 netstat -anp|grep 80 or netstat -anp|grep nginx 查看端口使用情况 by port or service-name
+
+svn 配置
+http://www.linuxidc.com/Linux/2016-05/130900.htm
