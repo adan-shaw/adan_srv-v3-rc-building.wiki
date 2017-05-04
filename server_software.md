@@ -20,6 +20,7 @@ netstat -ano|grep vsftpd
 1.
 svn 配置
 http://www.linuxidc.com/Linux/2016-05/130900.htm
+svn 上传的代码会被压缩进一个文件里面, 服务端也不能随意读取svn 代码, 代码存放在db 文件夹下面, copy 出来需要破译
 
 2.
 vsftpd 在debian 上面配置是快速的, 直接默认配置然后开启write 就直接可以用本地用户访问了...
