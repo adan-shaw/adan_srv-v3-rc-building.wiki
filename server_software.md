@@ -27,7 +27,7 @@ vsftpd 在debian 上面配置是快速的, 直接默认配置然后开启write �
 
 3.
 skynet 安装问题: http://www.linuxidc.com/Linux/2015-09/123610.htm  
-然后debian 上面就会出现编译jemalloc 问题, 解决办法:
+然后debian 上面就会出现编译jemalloc 问题, 解决办法: 其实可能是原项目被改造过, 所以编译不出这样的代码, 需要配置
 
 4.
 apt-cache search vsftpd ... 可以从软件库中搜索相关描述字符or 软件名关键字, 自己衡量对错
@@ -35,4 +35,17 @@ apt-cache search vsftpd ... 可以从软件库中搜索相关描述字符or 软�
 5.
 cd - 返回上一次操作的目录
 
-6.路由器ap 模式的ip 是由上级路由指定的...启用dns 就是在路由器下面形成二级网络...不同网段之间不能通讯?? 其实是配置路由器网关的问题吧??
+6.
+路由器ap 模式的ip 是由上级路由指定的, 启用dns 就是在路由器下面形成二级网络...不同网段之间不能通讯?? 其实是上级路由器网关的配置问题吧??
+
+7.
+centos 里面自动安装了selinux 和iptables, iptables 是一个防火墙服务, 但是这远远不能满足日益增长的网络安全需求, 
+因此selinux 就是一个增强型的访问控制机制, 而且是嵌入内核的, 配置需要重启, 暂时性配置重启失效...
+
+停用iptables: service iptables stop
+
+停用selinux: /etc/selinux/config文件中设置SELINUX=disabled, 然后重启服务器...or 临时方法 – 设置系统参数使用命令: setenforce 0-失效...setenforce 1-启用
+具体安全控制当然是每个软件都要经过selinux and iptables, 来加强软件访问控制力度, centos 默认安装以上的安全类软件, 你甚至可以发现centos 安装gcc 等常用软件, 所需的包也比较少, 而debian 会比较多, 可能因为centos 本身就定位服务器, 所以内核并不会做太多精简, 而是尽量的方便快速布置服务器, centos 内核并不是精简的, 相反debian 内核是比较简洁的, 貌似什么都要自己安装, 但是相比freebsd, debian 又不那么快, 尴尬...
+
+8.
+sftp 是ssh 协议中的一种附带, 由于ftp 使用internel 协议所以安全性不怎么样, 但是sftp 安全性可以跟ssh 相同并论, 而且ssh 和sftp 是一体的, 这样命令传输, 数据传递就完成了, 然后再控制安全机制, 服务器基本安全和控制管理就ok 了, 接下来就看数据备份和容灾安全等手段了...sftp 的弱点当然是性能, 跟ftp 性能没得比...
