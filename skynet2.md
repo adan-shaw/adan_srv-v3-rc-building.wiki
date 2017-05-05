@@ -22,6 +22,27 @@ skynet 裸跑性能测试:
   在skynet 里面有两个主要的库: skynet 和 socket 库...
   skynet 的本质是一个lua vm 进程消息分发机, socket 库是skynet 对lua vm socket 的重封装改造...适应skynet 服务器
 
+6.skynet 监听socket lua vm 最终会将所有accept 事件映射到watchdog 上面, 但是此时还没有分配新的lua vm,
+由于两个lua vm 之间是不可能传递已经连接client 的fd 的, 所以skynet 选择传递仅仅只是fd 和ip addr info,
+然后watchdog 再将这些信息传入新的agent 中, 这样就可以在新的agent 发起accept 操作...
+你要明白fd 都是系统下同一个inode 文件系统事件的话, 传递fd 并非没有不可能的, 因为其实fd 只是一个int,
+只要inode 允许不同程序读取这个fd 的话, 这就成了...anyway, 一旦某个agent 启动了链接client 的操作, 
+这个agent 就不能更换了, 因为已经握手的socket 是不能抛离这个进程的...
+
+skynet 内部传递速度是每秒2w+, 那么算上转发的数据, 长度可能会很长, 所以其实每秒5K-1W 之间还是可以的,
+在实际系统中还是可以应付的, 就怕内存不够...两倍的lua vm 导致的内存消耗是巨大的, 还没算临时数据消耗...
+所以实际lua vm 开发时更应该注重性能优化, 但是这也是单点服务器所需要的了,,,单点在5以下或者优势都还是有的,
+但是5个子服务器以上, 还是做个安全网关比较实际...
+
+但是实际只是脱了裤子撒尿, 你完全可以将验证机制放在agent 里面就不用消耗转发和两倍的agent 内存了...
+倒是一个agent 其实可以存活多个client fd, 只是一定程度上, 需要在watchdog 中提供支持,
+做个索引, 使得每个fd 都与一个agent 绑定在一起, 然后通过fd 可以索引到agent, 同时agent resued pool
+还需要做低上限配置, 最多占用system 一半的内存就是极限了, 当重用池满了就开始复用agent...
+这个思路可以, 传递时agent fd + socket fd 就可以定位
+
+同时业务处理的simpledb 也需要并行
+
+
 
 skynet 目录下:
 
