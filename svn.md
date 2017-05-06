@@ -30,3 +30,7 @@ svn log [directory|file]
 
 --[directory|file] 默认是当前路径, 你可以直接进入到svn 目录然后默认路径迁移, 这样直接输入URL 即可
 svn switch URL [directory|file]
+
+8.
+cleanup
+--清除缓存, 对于消灭一些垃圾记录很有用...
