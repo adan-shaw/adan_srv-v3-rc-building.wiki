@@ -1,0 +1,32 @@
+svn command:
+--[directory|file]  是指定特殊路径...如不指定则为当前路径
+
+1.
+svn add [directory|file] -m "add comment"
+svn add test.lua
+svn add test/*.lua
+
+2.
+svn checkout svn://192.168.1.100/adan_lib
+
+3.
+svn delete [directory|file] -m "delete comment" 
+
+4.
+svn commit [directory|file] -m "commit comment"
+
+5.
+--[version_code] 是版本号, 可更新到旧版本实现回滚
+svn update -r [version_code] [directory|file]
+--默认更新到最新
+svn update [directory|file]
+
+
+6.
+svn log [directory|file]
+
+7.
+--URL 是你想要更新到的服务器地址, example: svn://192.168.1.100
+
+--[directory|file] 默认是当前路径, 你可以直接进入到svn 目录然后默认路径迁移, 这样直接输入URL 即可
+svn switch URL [directory|file]
