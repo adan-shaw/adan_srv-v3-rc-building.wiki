@@ -5,6 +5,7 @@ svn command:
 svn add [directory|file] -m "add comment"
 svn add test.lua
 svn add test/*.lua
+svn add ./*
 
 2.
 svn checkout svn://192.168.1.100/adan_lib
