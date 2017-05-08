@@ -36,3 +36,6 @@ svn switch URL [directory|file]
 8.
 cleanup
 --清除缓存, 对于消灭一些垃圾记录很有用...
+
+
+注意: 不要作死在svn 目录下编辑, 然后编辑成功后直接提交?? 想都别想的馊主意, svn 很容易就触发回滚, 而且N 多svn log 也是一种病...
