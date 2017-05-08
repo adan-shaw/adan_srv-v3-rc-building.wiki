@@ -61,3 +61,6 @@ FileZilla 同样可以作为一个sftp client 来使用, 只是修改传输协�
 
 10.
 ssh 使用也是很简单的, 直接ssh -l <user_name> 192.168.1.100 ... 然后输入密码就可以登录了, 而且嘛, 其实用黑屏控制黑屏感觉真是一流...亲切感, linux 下复制是那么的方便, 剩下只要学会配置ssh 即可
+
+11.
+更新debian system apt-get source: vi /etc/apt/source.list ... 添加国内163 服务器地址(网易): deb http://mirrors.163.com/debian/ stable main
