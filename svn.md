@@ -21,6 +21,7 @@ svn commit [directory|file] -m "commit comment"
 svn update -r [version_code] [directory|file]
 --默认更新到最新
 svn update [directory|file]
+--update 异常按(r) resolved 进行覆盖
 
 
 6.
