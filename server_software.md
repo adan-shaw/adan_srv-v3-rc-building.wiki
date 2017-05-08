@@ -64,3 +64,4 @@ ssh 使用也是很简单的, 直接ssh -l <user_name> 192.168.1.100 ... 然后�
 
 11.
 更新debian system apt-get source: vi /etc/apt/source.list ... 添加国内163 服务器地址(网易): deb http://mirrors.163.com/debian/ stable main
+然后执行apt-get update 下载更新后的源list...
