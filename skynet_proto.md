@@ -29,5 +29,9 @@ skynet.dispatch() 实质是一个协议解析载体, 复杂不停接受消息(�
 另外: 只有agent.lua 才会注册外部协议, 因为只有agent.lua 才会与外部通讯, 但是agent.lua 也可能注册内部协议, 
 所以agent 也是唯一可能存在双协议的产物, 当然, 有些时候, 部分关键lua vm 因为业务需要可能会被agent.lua 转入...如simpeldb.lua
 
+最后公布调试技巧: 1.在agent.lua 的REQUEST api 中, 第一时间打印出api_name + 所有实参, 全部打印到日志上, 也方便服务器做日志记录,
+然后在skynet.dispatch("lua", function(session, address, ...) end) 中, 每解析调用一个command_api, 都将其结果打印出来,
+测试完毕之后再还原, 也很方便, 这样就可以准确获取skynet 中每个command_api 的输入和输出参数了...
 
+如:
 
