@@ -1,0 +1,21 @@
+1.skynet 的本质就是一个消息分发机, skynet 的核心环节或者就是将epoll IO 事件驱动映射进lua vm 里面, 再自建一个高效的消息分发系统,
+从而完全屏蔽底层, 让业务飞起来的感觉...所以, 了解skynet proto 的开始, 会是一个转接点...
+
+skynet 的协议注册分为两种: 
+
+1.内部协议注册 skynet.start( function() end)，skynet.start() 只是一个skynet.newservice() 的启动函数, 也可以说是
+skynet.newservice() 的入口...而根据lua 的内嵌函数性质, function() end 也只是一个内嵌函数而已, 那么通常在内部服务中,
+skynet.newservice() 也是需要解析CMD 协议的(实质是api table), 那么有: 
+skynet.dispatch("lua", function(session, address, ...) end)
+这又是一个内嵌函数, session = 消息序号-proto_code, address = 发起的agent内存地址, cmd = api 接口  
+--内部注册服务时, 前两个都是直接_,_, 空注的...
+skynet.dispatch() 实质是一个协议解析载体, 复杂不停接受消息(屏蔽skynet 内部消息的传输原理)
+
+最后在function(session, address, ...) end 内嵌函数里面, local f = assert(command[string.upper(cmd)]) 
+负责找出函数api point, 而skynet.ret(skynet.pack(f(...))) 则负责调用它...
+
+在这里面, string.upper(cmd) 是将字符串转化为api point 的过程, 令其在table command 中获取对应的api point,
+然后返回给local f...然后再用skynet.ret 去执行这个function, 但是skynet.ret 不负责数据打包, 所以你还需要调用skynet 
+自带的数据打包函数skynet.pack() 将函数内存指针和实参都打包在一起, 再推入skynet 的调用api skynet.ret() 中
+
+ 
