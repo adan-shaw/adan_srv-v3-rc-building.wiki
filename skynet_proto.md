@@ -23,5 +23,11 @@ skynet.dispatch() 实质是一个协议解析载体, 复杂不停接受消息(�
 而且, skynet.call("service_name", "lua", "command_api", value_1, value_2...) 这样的调用模式是固定的...
 
 2.外部协议注册函数: skynet.redister_protocol()... 其原理跟skynet.start() 差不多, 都是一个消息的载体, 
-但是skynet.redister_protocol() 面向的是proto.lua, 是更详细的协议设计...
+但是skynet.redister_protocol() 面向的是proto.lua, 是更详细的协议设计. 其形参格局再不是函数形参数据, 
+而是统一化的格式proto.lua, 再从注册者本身的table REQUEST 中转出(skynet.call 转出)or 直接处理...这样的格局,
+中间多了一个proto.lua, 如果是内部调用command api, 不建议使用外部协议来实现...
+另外: 只有agent.lua 才会注册外部协议, 因为只有agent.lua 才会与外部通讯, 但是agent.lua 也可能注册内部协议, 
+所以agent 也是唯一可能存在双协议的产物, 当然, 有些时候, 部分关键lua vm 因为业务需要可能会被agent.lua 转入...如simpeldb.lua
+
+
 
