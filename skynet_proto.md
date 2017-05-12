@@ -35,3 +35,28 @@ skynet.dispatch() 实质是一个协议解析载体, 复杂不停接受消息(�
 
 如:
 
+skynet.register_protocol {
+	name = "client",
+	id = skynet.PTYPE_CLIENT,
+	unpack = function (msg, sz)
+		return host:dispatch(msg, sz)
+	end,
+	dispatch = function (_, _, type, ...)
+		if type == "REQUEST" then
+			local ok, result  = pcall(request, ...)
+                        --
+                        --在这里打印结果result 
+                        --
+			if ok then
+				if result then
+					send_package(result)
+				end
+			else
+				skynet.error(result)
+			end
+		else
+			assert(type == "RESPONSE")
+			error "This example doesn't support request client"
+		end
+	end
+}
