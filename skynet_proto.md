@@ -18,4 +18,6 @@ skynet.dispatch() 实质是一个协议解析载体, 复杂不停接受消息(�
 然后返回给local f...然后再用skynet.ret 去执行这个function, 但是skynet.ret 不负责数据打包, 所以你还需要调用skynet 
 自带的数据打包函数skynet.pack() 将函数内存指针和实参都打包在一起, 再推入skynet 的调用api skynet.ret() 中
 
- 
+注意: skynet.dispatch("lua",...) lua 表示其协议解析载体 的编程语言, lua 是最高效的, 但可能python 也可以...
+另外重新提及一下skynet.call and skynet.send 这两个同步or 异步消息发送函数, call 是同步阻塞, send 是异步非阻塞,
+而且, skynet.call("service_name", "lua", "command_api", value_1, value_2...) 这样的调用模式是固定的...
