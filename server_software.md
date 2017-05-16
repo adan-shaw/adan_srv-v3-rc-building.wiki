@@ -33,7 +33,7 @@ skynet 安装问题: http://www.linuxidc.com/Linux/2015-09/123610.htm
 apt-cache search vsftpd ... 可以从软件库中搜索相关描述字符or 软件名关键字, 自己衡量对错
 
 5.
-cd - 返回上一次操作的目录
+cd - 返回上一次操作的目录, ps -ef 查看当前所有的process
 
 6.
 路由器ap 模式的ip 是由上级路由指定的, 启用dns 就是在路由器下面形成二级网络...不同网段之间不能通讯?? 其实是上级路由器网关的配置问题吧??
