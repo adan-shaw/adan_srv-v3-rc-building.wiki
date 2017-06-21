@@ -51,3 +51,7 @@ client 直接可以得出结果的话, server 被架空, 就有可以攻击欺�
 5.client 只做终端io...那么, 所有运算都应该放在服务器上面...为了安全稳定...宁愿牺牲性能...这就要求运算核心必须做到高速稳定...
 6.skynet 里面sproto.lua 实际是利用table and mate-table 来实现消息管理的, 那么就可以有, 比较高的哈希索引性能...实际性能是客观的, 相比之下, 减少维护sproto 协议栈却增加...redis 开销...这是一个不明智的选择...而且系统复杂度会比较高...redis 实际w/r 速度都在50mb/s 左右, 实际说真skynet.call 的消耗真心是低廉的, 一旦skynet.call 出现阻塞等待就会马上切换线程...这样其实很大程度上你是不需要用到skynet.send 的, 反倒是redis 成为了服务器里面最慢的东西, 别幻想着内存数据库就会有很高的性能...它就只能是: socket + hash + 内存cp 下的结果...最终19w/s 
 7.lua require 装载文件出错, 只会显示当前文件不可装载, 而不会显示该文件里面具体装载错了那些东西...实际上你必须先确认该文件自身装置并没有问题, 才能继续被装载
+
+
+
+socket 事件如果出现不是EPOLLIN or EPOLLOUT 的时候, 你就需要将这种错误的socket 给关闭, 因为这样的socket 会调用epoll_wait.... 一定在等待, 这样的事件一多就会导致socket 线程不断地调用epoll_wait 将cpu 占满, 所以出现不是EPOLLIN or EPOLLOUT 的时候, 你需要果断close 这个恶性socket 维系系统的正常
