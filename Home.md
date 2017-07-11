@@ -22,7 +22,7 @@ if you have any questions you can also contact us by e-mail: adan_shaw@qq.com
 通信令牌: 同一时刻只允许client->server or server->client, 同样可以防止冲击, 而且令牌以server 下发为准..
 
 
-3.心跳包->保活和安全的一个常用设计
+3.心跳包模块: 保活保实时, 安全, 数据同步的常用手段
 
 
 4.消息收发回执, 只要是服务器下发数据的时候client 一定要回发回执,client 上传数据时，服务器可以不发回执,直接下发数据代替回执,减轻服务器负担...注意: 回执也是client 主动请求服务器的, kick client 也需要回执, 否则client 并不知道自己被踢?? 被踢不需要回执, 直接关闭socket, client 提交socket fd 请求时会发现socket  不可用, 表示自己已经离线
